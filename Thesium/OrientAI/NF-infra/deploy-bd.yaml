@@ -1,0 +1,37 @@
+---
+- name: Deploy do SQL Server
+  hosts: database
+  become: true
+  tasks:
+    - name: Recusar SQL com senha curta
+      ansible.builtin.assert:
+        that:
+          - sql_sa_password is defined
+          - sql_sa_password | length >= 8
+        fail_msg: >-
+          ORIENTAI_SQL_SA_PASSWORD ausente ou com menos de 8 caracteres.
+          O SQL Server recusa a senha, reinicia e a API não autentica.
+          Carregue ~/.config/orientai/qa.env via ./start.sh ou ./load-env.sh.
+
+    - name: Subir container SQL Server 2022
+      community.docker.docker_container:
+        name: sqlserver-container
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        state: started
+        restart_policy: always
+        recreate: true
+        pull: true
+        published_ports:
+          - "1433:1433"
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "{{ sql_sa_password }}"
+          MSSQL_PID: "Express"
+        memory: "2147483648"
+
+    - name: Aguardar porta 1433
+      ansible.builtin.wait_for:
+        port: 1433
+        host: 127.0.0.1
+        delay: 20
+        timeout: 300

@@ -1,0 +1,58 @@
+[
+  {
+    "project_id": "PR001",
+    "group_id": "G001",
+    "title": "Previsão de demanda explicável para pequenos varejistas",
+    "problem": "Pequenos varejistas compram por intuição e acumulam estoque parado ou perdem venda por falta de produto, sem instrumento acessível de previsão.",
+    "objective": "Desenvolver e avaliar um modelo de previsão de demanda por produto com explicação dos fatores, entregue em uma plataforma web de uso simples.",
+    "abstract": "A proposta combina modelagem de séries temporais com uma camada de explicabilidade, validada em histórico real de vendas de dois estabelecimentos parceiros.",
+    "main_area": "Inteligência Artificial",
+    "main_area_id": "AR001",
+    "technologies": ["Python", "scikit-learn", "FastAPI", "PostgreSQL"],
+    "preferred_professor_id": "P001",
+    "status": "Enviada",
+    "version": 2
+  },
+  {
+    "project_id": "PR002",
+    "group_id": "G002",
+    "title": "Maturidade digital em cooperativas de crédito",
+    "problem": "Cooperativas de crédito de pequeno porte investem em tecnologia sem diagnóstico prévio de maturidade, o que dispersa recursos.",
+    "objective": "Aplicar e validar um instrumento de avaliação de maturidade digital e produzir um plano de evolução priorizado por retorno esperado.",
+    "abstract": "Estudo de caso múltiplo com três cooperativas, combinando questionário estruturado e análise de indicadores de processo.",
+    "main_area": "Gestão",
+    "main_area_id": "AR002",
+    "technologies": ["Power BI", "SQL"],
+    "preferred_professor_id": null,
+    "status": "Enviada",
+    "version": 1
+  },
+  {
+    "project_id": "PR003",
+    "group_id": "G003",
+    "title": "Verificação automatizada de conformidade LGPD em nuvem",
+    "problem": "Times pequenos provisionam infraestrutura em nuvem sem verificar requisitos da LGPD, e a auditoria manual não acompanha a velocidade das mudanças.",
+    "objective": "Construir verificações automatizadas que auditam configurações de infraestrutura como código contra requisitos da LGPD e reportam desvios.",
+    "abstract": "A proposta implementa um conjunto de regras executáveis sobre planos do Terraform, com relatório de desvios e sugestão de correção.",
+    "main_area": "Segurança da Informação",
+    "main_area_id": "AR003",
+    "technologies": ["AWS", "Terraform", "Python"],
+    "preferred_professor_id": "P004",
+    "status": "Enviada",
+    "version": 1
+  },
+  {
+    "project_id": "PR004",
+    "group_id": "G004",
+    "title": "Pipeline observável de telemetria",
+    "problem": "Aplicações distribuídas geram telemetria em volume alto e as equipes não conseguem diagnosticar perda de eventos.",
+    "objective": "Projetar um pipeline de ingestão com garantias de entrega e medir latência e perda sob diferentes cargas.",
+    "abstract": "Avaliação experimental de um pipeline baseado em streaming, com instrumentação de ponta a ponta.",
+    "main_area": "Engenharia de Software",
+    "main_area_id": "AR004",
+    "technologies": ["Kafka", "Docker", "Java"],
+    "preferred_professor_id": null,
+    "status": "Rascunho",
+    "version": 1
+  }
+]

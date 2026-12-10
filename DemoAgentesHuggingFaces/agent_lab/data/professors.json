@@ -1,0 +1,152 @@
+[
+  {
+    "professor_id": "P001",
+    "user_id": "U101",
+    "name": "Prof. Ana Ribeiro",
+    "course_ids": ["SIS"],
+    "biography": "Doutora em Ciência da Computação. Pesquisa aprendizado de máquina aplicado a séries temporais e sistemas de recomendação. Orienta trabalhos com forte componente de modelagem preditiva.",
+    "keywords": ["machine learning", "séries temporais", "python", "MLOps"],
+    "research_areas": ["Inteligência Artificial", "Ciência de Dados"],
+    "technologies": ["Python", "scikit-learn", "PyTorch", "FastAPI", "PostgreSQL"],
+    "methodologies": ["experimental", "design science"],
+    "interests": ["previsão de demanda", "recomendação", "avaliação de modelos"],
+    "preferred_project_types": ["plataforma analítica", "prova de conceito técnica"],
+    "technical_orientation": 0.9,
+    "business_orientation": 0.3,
+    "experience_years": 12,
+    "availability": {
+      "professor_id": "P001",
+      "capacity": 3,
+      "current_orientations": 1,
+      "accepts_orientation": true,
+      "active": true,
+      "available_slots": [
+        { "day": "MONDAY", "start": "18:00", "end": "20:00" },
+        { "day": "WEDNESDAY", "start": "19:00", "end": "21:00" }
+      ]
+    }
+  },
+  {
+    "professor_id": "P002",
+    "user_id": "U102",
+    "name": "Prof. Bruno Salles",
+    "course_ids": ["SIS"],
+    "biography": "Mestre em Administração com atuação em transformação digital. Orienta trabalhos que conectam tecnologia a indicadores de negócio, processos e viabilidade econômica.",
+    "keywords": ["transformação digital", "processos", "indicadores", "ROI"],
+    "research_areas": ["Sistemas de Informação", "Gestão"],
+    "technologies": ["Power BI", "SQL", "Excel avançado"],
+    "methodologies": ["estudo de caso", "survey"],
+    "interests": ["análise de viabilidade", "gestão de processos", "governança"],
+    "preferred_project_types": ["estudo de caso", "diagnóstico organizacional"],
+    "technical_orientation": 0.25,
+    "business_orientation": 0.92,
+    "experience_years": 15,
+    "availability": {
+      "professor_id": "P002",
+      "capacity": 2,
+      "current_orientations": 2,
+      "accepts_orientation": true,
+      "active": true,
+      "available_slots": [{ "day": "TUESDAY", "start": "19:00", "end": "21:00" }]
+    }
+  },
+  {
+    "professor_id": "P003",
+    "user_id": "U103",
+    "name": "Prof. Carla Menezes",
+    "course_ids": ["SIS"],
+    "biography": "Doutora em Engenharia de Software. Trabalha com arquitetura de sistemas distribuídos, qualidade de software e engenharia de dados. Também orienta projetos de IA aplicada.",
+    "keywords": ["arquitetura", "sistemas distribuídos", "engenharia de dados", "qualidade"],
+    "research_areas": ["Engenharia de Software", "Ciência de Dados"],
+    "technologies": ["Java", "Spring", "Kafka", "Docker", "Python", "PostgreSQL"],
+    "methodologies": ["design science", "experimental"],
+    "interests": ["escalabilidade", "observabilidade", "pipelines de dados"],
+    "preferred_project_types": ["plataforma web", "prova de conceito técnica"],
+    "technical_orientation": 0.85,
+    "business_orientation": 0.45,
+    "experience_years": 10,
+    "availability": {
+      "professor_id": "P003",
+      "capacity": 3,
+      "current_orientations": 0,
+      "accepts_orientation": true,
+      "active": true,
+      "available_slots": [
+        { "day": "MONDAY", "start": "18:00", "end": "20:00" },
+        { "day": "THURSDAY", "start": "18:00", "end": "20:00" }
+      ]
+    }
+  },
+  {
+    "professor_id": "P004",
+    "user_id": "U104",
+    "name": "Prof. Daniel Prado",
+    "course_ids": ["SIS"],
+    "biography": "Especialista em segurança da informação e infraestrutura em nuvem. Orienta trabalhos sobre proteção de dados, conformidade e automação de infraestrutura.",
+    "keywords": ["segurança", "LGPD", "nuvem", "IaC"],
+    "research_areas": ["Segurança da Informação", "Infraestrutura"],
+    "technologies": ["AWS", "Terraform", "Linux", "Python"],
+    "methodologies": ["estudo de caso", "experimental"],
+    "interests": ["conformidade", "hardening", "automação"],
+    "preferred_project_types": ["prova de conceito técnica", "auditoria"],
+    "technical_orientation": 0.8,
+    "business_orientation": 0.4,
+    "experience_years": 8,
+    "availability": {
+      "professor_id": "P004",
+      "capacity": 2,
+      "current_orientations": 0,
+      "accepts_orientation": false,
+      "active": true,
+      "available_slots": [{ "day": "FRIDAY", "start": "19:00", "end": "21:00" }]
+    }
+  },
+  {
+    "professor_id": "P005",
+    "user_id": "U105",
+    "name": "Prof. Eduardo Lima",
+    "course_ids": ["ADM"],
+    "biography": "Doutor em Economia. Pesquisa mercados digitais e modelos de negócio de plataforma.",
+    "keywords": ["mercados digitais", "modelos de negócio", "economia"],
+    "research_areas": ["Gestão", "Economia"],
+    "technologies": ["R", "Stata"],
+    "methodologies": ["econométrica", "survey"],
+    "interests": ["plataformas", "precificação"],
+    "preferred_project_types": ["pesquisa quantitativa"],
+    "technical_orientation": 0.3,
+    "business_orientation": 0.85,
+    "experience_years": 18,
+    "availability": {
+      "professor_id": "P005",
+      "capacity": 3,
+      "current_orientations": 1,
+      "accepts_orientation": true,
+      "active": true,
+      "available_slots": [{ "day": "WEDNESDAY", "start": "19:00", "end": "21:00" }]
+    }
+  },
+  {
+    "professor_id": "P006",
+    "user_id": "U106",
+    "name": "Prof. Fernanda Couto",
+    "course_ids": ["SIS"],
+    "biography": "Mestra em Interação Humano-Computador. Orienta projetos de experiência do usuário, acessibilidade e pesquisa com usuários.",
+    "keywords": ["UX", "acessibilidade", "pesquisa com usuários"],
+    "research_areas": ["Interação Humano-Computador", "Sistemas de Informação"],
+    "technologies": ["Figma", "React", "TypeScript"],
+    "methodologies": ["pesquisa qualitativa", "design science"],
+    "interests": ["usabilidade", "acessibilidade", "design de interface"],
+    "preferred_project_types": ["plataforma web", "estudo com usuários"],
+    "technical_orientation": 0.55,
+    "business_orientation": 0.6,
+    "experience_years": 6,
+    "availability": {
+      "professor_id": "P006",
+      "capacity": 2,
+      "current_orientations": 0,
+      "accepts_orientation": true,
+      "active": false,
+      "available_slots": [{ "day": "TUESDAY", "start": "18:00", "end": "20:00" }]
+    }
+  }
+]

@@ -1,0 +1,24 @@
+# Núcleo — necessário para rodar tudo em modo determinístico (offline).
+pydantic>=2.0
+PyYAML>=6.0
+
+# Modo LLM com agentes smolagents (Unidade 2.1 do HF Agents Course).
+smolagents>=1.26
+litellm>=1.70          # ponte para Ollama e Bedrock
+huggingface_hub>=0.30  # InferenceClientModel
+
+# Provider AWS (evolução para Bedrock, espec. §35).
+boto3>=1.34
+
+# Testes.
+pytest>=8.0
+
+# API HTTP (opcional — espec. §53). O sistema roda sem estas duas.
+# fastapi>=0.110
+# uvicorn>=0.29
+
+# Evolução prevista, ainda NÃO usada (ver AGENTES_IMPLEMENTACAO.md):
+#   - sentence-transformers + torch  → substituir o provider TF-IDF local por embeddings neurais
+#   - faiss-cpu | chromadb           → vector store persistente (espec. §8)
+#   - langgraph                      → orquestração stateful (espec. §14, §54 etapa 8)
+#   - SQLAlchemy                     → persistência relacional (espec. §23)

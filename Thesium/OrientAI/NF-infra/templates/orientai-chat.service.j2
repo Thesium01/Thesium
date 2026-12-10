@@ -1,0 +1,41 @@
+[Unit]
+Description=OrientAI chat sidecar (agent_lab)
+After=docker.service network.target
+Wants=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/orientai-chat
+ExecStart=/opt/orientai-chat/venv/bin/python run_chat.py
+Restart=always
+RestartSec=3
+Environment=CHAT_HOST=0.0.0.0
+Environment=CHAT_PORT=8765
+Environment=CHAT_SIMULATED_RENDER=0
+Environment=CHAT_SIMULATED_UI=0
+Environment=ORIENTAI_DATASOURCE=api
+Environment=ORIENTAI_API_BASE_URL=http://127.0.0.1:8080/api
+Environment=ORIENTAI_JWT_KEY={{ jwt_key }}
+Environment=ORIENTAI_JWT_ISSUER={{ jwt_issuer }}
+Environment=ORIENTAI_JWT_AUDIENCE={{ jwt_audience }}
+Environment=AGENTLAB_ENVIRONMENT=prod
+Environment=AGENTLAB_LLM_PROVIDER=deepseek
+Environment=AGENTLAB_AGENT_MODE=llm
+Environment=DEEPSEEK_API_KEY={{ deepseek_api_key }}
+Environment=DEEPSEEK_MODEL={{ deepseek_model }}
+Environment=DEEPSEEK_BASE_URL={{ deepseek_base_url }}
+Environment=LLM_CATALOG_PATH=/opt/orientai-chat/catalog/llm-models.json
+Environment=AGENTLAB_OLLAMA_URL=http://127.0.0.1:11434
+Environment=AGENTLAB_OLLAMA_MODEL={{ ollama_model }}
+Environment=AGENTLAB_EMBEDDING_PROVIDER=tfidf
+Environment=AGENTLAB_VECTOR_DB=memory
+Environment=AGENTLAB_QDRANT_URL=http://127.0.0.1:6333
+Environment=AGENTLAB_LLM_MAX_TOKENS=200
+Environment=AGENTLAB_LLM_NUM_CTX=2048
+Environment=AGENTLAB_LLM_NUM_THREAD=2
+Environment=AGENTLAB_LLM_TIMEOUT=40
+Environment=AGENTLAB_LLM_KEEP_ALIVE=30m
+Environment=CHAT_CORS_ORIGINS=http://{{ thesium_alb_dns }},http://{{ thesium_public_ip }},http://localhost:4200
+
+[Install]
+WantedBy=multi-user.target

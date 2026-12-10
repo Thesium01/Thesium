@@ -1,0 +1,9 @@
+# gerado pelo Terraform após o apply
+[frontend]
+# PUBLIC_IP ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/pbkey-ges backend_ip=API_PRIVATE_IP
+
+[backend]
+# API_PRIVATE_IP ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/pvkey-ges ansible_ssh_common_args='-o ProxyCommand="ssh -i ~/.ssh/pbkey-ges -W %h:%p ubuntu@PUBLIC_IP"'
+
+[database]
+# DB_PRIVATE_IP ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/pvkey-ges ansible_ssh_common_args='-o ProxyCommand="ssh -i ~/.ssh/pbkey-ges -W %h:%p ubuntu@PUBLIC_IP"'

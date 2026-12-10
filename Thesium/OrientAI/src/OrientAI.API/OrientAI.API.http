@@ -1,0 +1,6 @@
+@OrientAI.API_HostAddress = http://localhost:5049
+
+GET {{OrientAI.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

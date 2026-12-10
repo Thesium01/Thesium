@@ -1,0 +1,73 @@
+{
+  "executado_em": "2026-10-27T20:43:31-03:00",
+  "base": "/home/krikas/Documentos/SPTECH/4SISA/ProjetoGestaoTCC/Analise_TCC_2026-10-14/base_dados/Base_Thesium.json",
+  "propostas": 60,
+  "professores": 36,
+  "provedores": [
+    {
+      "nome": "ollama",
+      "modelo": "nomic-embed-text",
+      "erro": "<urlopen error [Errno 111] Connection refused>",
+      "tokens": 40759,
+      "segundos": 0.0,
+      "usd_por_milhao": 0.0,
+      "usd": 0.0,
+      "chamadas": [
+        {
+          "papel": "nao-executado",
+          "textos": 288,
+          "tokens": 40759,
+          "origem_tokens": "estimado",
+          "segundos": 0.0
+        }
+      ]
+    }
+  ],
+  "rankings": {},
+  "cadastro": [
+    {
+      "id": "S20",
+      "resultado": "3 professor(es) com zero vagas: P006, P015, P031"
+    },
+    {
+      "id": "S21",
+      "resultado": "1 sem aceite: P020"
+    },
+    {
+      "id": "S22",
+      "resultado": "1 inativo(s): P023"
+    },
+    {
+      "id": "S23",
+      "resultado": "cargas distintas registradas: 0, 1, 2, 3, 4"
+    },
+    {
+      "id": "S24",
+      "resultado": "individual/dupla/trio/quarteto = 1:15, 2:15, 3:15, 4:15"
+    },
+    {
+      "id": "S25",
+      "resultado": "turma pertence ao curso"
+    },
+    {
+      "id": "S26",
+      "resultado": "13 grupo(s) interdisciplinares marcados"
+    },
+    {
+      "id": "S27",
+      "resultado": "6 convites fora da equipe confirmada"
+    },
+    {
+      "id": "S28",
+      "resultado": "alunos inativos: A149, A150"
+    },
+    {
+      "id": "S29",
+      "resultado": "título e resumo iguais no grupo e na proposta"
+    },
+    {
+      "id": "S30",
+      "resultado": "áreas e tecnologias apontam para o catálogo"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "professor_id": "",
+  "perfil_versao": "",
+  "origem": "sintetica_a_validar",
+  "nome_ficticio": "",
+  "biografia": "",
+  "palavras_chave": [],
+  "areas": [],
+  "linhas_pesquisa": [],
+  "metodos_dominados": [],
+  "disciplinas": [],
+  "experiencias_relevantes": [],
+  "dominios_aplicacao": [],
+  "limites_atuacao": [],
+  "tecnologias": [],
+  "operacional": {
+    "usuario_ativo": null,
+    "aceita_orientacao": null,
+    "vagas_disponiveis": null,
+    "carga_atual": null
+  },
+  "revisao_humana": {
+    "revisor_id": "",
+    "status": "pendente",
+    "observacao": ""
+  }
+}

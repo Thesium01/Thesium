@@ -1,0 +1,29 @@
+{
+  "proposta_id": "",
+  "caso_base_id": "",
+  "grupo_id": "",
+  "versao": "",
+  "origem": "sintetica_a_validar",
+  "familia_ti": "",
+  "dominio_aplicacao": "",
+  "titulo": "",
+  "tema": "",
+  "problema": "",
+  "objetivo": "",
+  "resumo": "",
+  "metodologia": "",
+  "palavras_chave": [],
+  "area_principal": "",
+  "areas_secundarias": [],
+  "tecnologias": [],
+  "publico_alvo": "",
+  "artefato_previsto": "",
+  "dados_de_entrada": "",
+  "avaliacao_prevista": "",
+  "escopo_graduacao": "",
+  "revisao_humana": {
+    "revisor_id": "",
+    "status": "pendente",
+    "observacao": ""
+  }
+}

@@ -1,0 +1,56 @@
+---
+- name: Banco vetorial (Qdrant) na API privada
+  hosts: backend
+  become: true
+  tasks:
+    - name: Sair se Qdrant desabilitado
+      ansible.builtin.meta: end_play
+      when: not (qdrant_enabled | default(true) | bool)
+      tags: [always]
+
+    - name: Rede Docker API <-> Ollama <-> Qdrant
+      community.docker.docker_network:
+        name: thesium-net
+      tags: [always]
+
+    - name: Volume persistente do Qdrant
+      community.docker.docker_volume:
+        name: qdrant-data
+      tags: [always]
+
+    - name: Subir Qdrant (6333 só em localhost)
+      community.docker.docker_container:
+        name: qdrant
+        image: "{{ qdrant_image }}"
+        state: started
+        restart_policy: always
+        pull: true
+        networks:
+          - name: thesium-net
+        published_ports:
+          - "127.0.0.1:6333:6333"
+          - "127.0.0.1:6334:6334"
+        volumes:
+          - qdrant-data:/qdrant/storage
+        env:
+          QDRANT__SERVICE__HTTP_PORT: "6333"
+          QDRANT__LOG_LEVEL: "INFO"
+      tags: [always]
+
+    - name: Aguardar Qdrant
+      ansible.builtin.uri:
+        url: http://127.0.0.1:6333/healthz
+        method: GET
+        status_code: 200
+      register: qdrant_ready
+      retries: 30
+      delay: 3
+      until: qdrant_ready.status == 200
+      tags: [always]
+
+    - name: Coleções Qdrant
+      ansible.builtin.debug:
+        msg:
+          - "Qdrant em 127.0.0.1:6333 (não público)  collection={{ qdrant_collection }}"
+          - "ranking: embeddings {{ ollama_embed_model }} → {{ qdrant_collection }}"
+          - "túnel: ./tunnel-ollama.sh  (também encaminha 6333)"

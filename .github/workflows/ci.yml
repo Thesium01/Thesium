@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [staging]
+
+jobs:
+  agent-lab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: DemoAgentesHuggingFaces/agent_lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependências offline do agent_lab
+        run: pip install -r requirements.txt
+      - name: Pytest
+        run: pytest -q --tb=line

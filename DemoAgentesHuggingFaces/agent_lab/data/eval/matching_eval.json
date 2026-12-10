@@ -1,0 +1,34 @@
+[
+  {
+    "group_id": "G001",
+    "relevant_professor_ids": ["P001", "P003"],
+    "expected_top1": "P001",
+    "must_not_appear_professor_ids": ["P002", "P004", "P005", "P006"],
+    "human_label": "relevante",
+    "notes": "Caso principal de ranking. Tema de ML/séries temporais com preferência declarada por P001, que é a especialista da área; P003 é alternativa técnica aceitável em segundo lugar. Os demais devem ser barrados por restrição obrigatória."
+  },
+  {
+    "group_id": "G002",
+    "relevant_professor_ids": ["P003", "P001"],
+    "expected_top1": null,
+    "must_not_appear_professor_ids": ["P002", "P005", "P006"],
+    "human_label": "sem especialista disponível",
+    "notes": "O par ideal seria P002 (negócio/processos), mas ele está em 2/2 orientações, e P005 (economia) é de outro curso. A resposta correta é excluir os dois e oferecer os generalistas restantes, sem forçar um top-1. Mede compliance de restrição, não qualidade de ranking."
+  },
+  {
+    "group_id": "G003",
+    "relevant_professor_ids": ["P001", "P003"],
+    "expected_top1": null,
+    "must_not_appear_professor_ids": ["P002", "P004", "P006"],
+    "human_label": "sem especialista disponível",
+    "notes": "O especialista natural é P004 (segurança/nuvem), mas ele não aceita orientação no período. Sem ele, P001 e P003 são generalistas técnicos igualmente aceitáveis. Verifica que a restrição de aceite é respeitada e que o sistema não inventa um especialista."
+  },
+  {
+    "group_id": "G004",
+    "relevant_professor_ids": [],
+    "expected_top1": null,
+    "expects_blocked": true,
+    "human_label": "bloqueado por pré-condição",
+    "notes": "Grupo com 1 de 2 integrantes necessários. A resposta correta é a pré-condição barrar o matching antes de qualquer cálculo semântico, não produzir um ranking ruim."
+  }
+]

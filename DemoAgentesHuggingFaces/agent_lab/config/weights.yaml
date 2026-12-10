@@ -1,0 +1,66 @@
+# Pesos do matching — espec. §44 (não hardcodar pesos espalhados no código).
+# Regra validada em app/config.py: sum(weights) == 1 para qualquer perfil.
+
+matching:
+  # Perfil ativo por padrão. Sobrescreva com AGENTLAB_WEIGHTS_PROFILE.
+  default: orientai
+
+  profiles:
+    # Paridade com OrientAI.Application.Matches.MatchScoreCalculator (docs/07-ia-e-match.md).
+    # Backend: temática .40 | tecnologias .25 | área .15 | experiência .10
+    #          disponibilidade .05 | balanceamento .05
+    orientai:
+      version: orientai-v1
+      description: >-
+        Espelha os pesos do MatchScoreCalculator do backend .NET para que o agent_lab e o
+        produto produzam rankings comparáveis.
+      weights:
+        theme: 0.40
+        technical: 0.25
+        area: 0.15
+        experience: 0.10
+        availability: 0.05
+        balancing: 0.05
+
+    # Espec. §10: theme .45 | technical .20 | interests .15 | methodology .10 | availability .10
+    # Observação da própria espec.: disponibilidade é preferencialmente filtro determinístico,
+    # não componente de score. Mantida aqui só para reproduzir o exemplo do documento.
+    spec:
+      version: spec-v1
+      description: Pesos exatamente como descritos na especificação técnica §10.
+      weights:
+        theme: 0.45
+        technical: 0.20
+        interests: 0.15
+        methodology: 0.10
+        availability: 0.10
+
+    # Perfil puramente semântico: disponibilidade e carga saem do score e ficam
+    # exclusivamente como hard constraint / reranking (recomendação da espec. §10).
+    semantic_only:
+      version: semantic-v1
+      description: Score 100% semântico; elegibilidade e carga tratadas fora do score.
+      weights:
+        theme: 0.40
+        technical: 0.20
+        business: 0.15
+        methodology: 0.10
+        interests: 0.15
+
+# Regras determinísticas default quando o curso não define política própria (§11 fase 2).
+# Os valores espelham o que está escrito no manual do aluno e no regulamento de orientação
+# ingeridos no RAG — divergir aqui faria o agente citar uma regra e aplicar outra.
+policy:
+  max_orientations_per_professor: 3
+  min_group_members: 2
+  max_group_members: 5
+  require_submitted_proposal: false
+  require_same_course: true
+  allow_over_capacity_with_approval: true
+
+# Reranking (§11 fase 5): penalização por carga e bônus de diversidade.
+reranking:
+  load_penalty_per_orientation: 0.03
+  max_load_penalty: 0.15
+  preferred_professor_bonus: 0.05
+  min_score_to_recommend: 0.15

@@ -1,0 +1,110 @@
+---
+- name: LLM local (Ollama) na API privada
+  hosts: backend
+  become: true
+  vars:
+    ollama_pull_list: "{{ ((ollama_models | default([])) + (ollama_hf_models | default([])) + [ollama_model, ollama_embed_model]) | unique }}"
+  tasks:
+    - name: Sair se Ollama desabilitado
+      ansible.builtin.meta: end_play
+      when: not (ollama_enabled | default(true) | bool)
+      tags: [always]
+
+    - name: Overcommit de memória (llama.cpp)
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/99-ollama.conf
+        content: "vm.overcommit_memory = 1\n"
+        mode: "0644"
+      notify: Aplicar sysctl
+      tags: [always]
+
+    - name: Aplicar overcommit agora
+      ansible.builtin.command: sysctl -w vm.overcommit_memory=1
+      changed_when: true
+      tags: [always]
+
+    - name: Rede Docker API <-> Ollama
+      community.docker.docker_network:
+        name: thesium-net
+      tags: [always]
+
+    - name: Volume dos modelos
+      community.docker.docker_volume:
+        name: ollama-data
+      tags: [always]
+
+    - name: Subir Ollama (11434 só em localhost)
+      community.docker.docker_container:
+        name: ollama
+        image: "{{ ollama_image }}"
+        state: started
+        restart_policy: always
+        pull: true
+        networks:
+          - name: thesium-net
+        published_ports:
+          - "127.0.0.1:11434:11434"
+        volumes:
+          - ollama-data:/root/.ollama
+        env:
+          OLLAMA_HOST: "0.0.0.0:11434"
+          OLLAMA_KEEP_ALIVE: "10m"
+          OLLAMA_MAX_LOADED_MODELS: "1"
+          OLLAMA_NUM_PARALLEL: "1"
+      tags: [always]
+
+    - name: Aguardar API do Ollama
+      ansible.builtin.uri:
+        url: http://127.0.0.1:11434/api/tags
+        method: GET
+        status_code: 200
+      register: ollama_ready
+      retries: 30
+      delay: 4
+      until: ollama_ready.status == 200
+      tags: [always]
+
+    - name: Baixar modelos (Ollama Hub ou Hugging Face GGUF)
+      ansible.builtin.shell: |
+        set -euo pipefail
+        {% for m in ollama_pull_list %}
+        docker exec ollama ollama pull {{ m | quote }}
+        {% endfor %}
+      args:
+        executable: /bin/bash
+      async: 1800
+      poll: 15
+      register: ollama_pull
+      changed_when: ollama_pull.rc == 0
+      tags: [llm-models]
+
+    - name: Pré-carregar embeddings (ranking)
+      ansible.builtin.uri:
+        url: http://127.0.0.1:11434/api/embeddings
+        method: POST
+        body_format: json
+        body:
+          model: "{{ ollama_embed_model }}"
+          prompt: "ok"
+        status_code: 200
+        timeout: 600
+      when: ollama_preload | default(true) | bool
+      tags: [llm-models]
+
+    - name: Listar modelos instalados
+      ansible.builtin.command: docker exec ollama ollama list
+      register: ollama_list
+      changed_when: false
+      tags: [llm-models]
+
+    - name: Mostrar catálogo local
+      ansible.builtin.debug:
+        msg:
+          - "provider={{ llm_provider }}  modelo_ativo={{ ollama_model }}"
+          - "{{ ollama_list.stdout_lines }}"
+          - "troca: ./swap-llm.sh <modelo>   túnel: ./tunnel-ollama.sh"
+      tags: [llm-models]
+
+  handlers:
+    - name: Aplicar sysctl
+      ansible.builtin.command: sysctl --system

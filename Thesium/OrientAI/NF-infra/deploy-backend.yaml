@@ -1,0 +1,61 @@
+---
+- name: Deploy da API Thesium
+  hosts: backend
+  become: true
+  tasks:
+    - name: Criar diretório de build
+      ansible.builtin.file:
+        path: /opt/thesium
+        state: directory
+        mode: "0755"
+
+    - name: Copiar solution
+      ansible.builtin.copy:
+        src: "{{ project_root }}/OrientAI.sln"
+        dest: /opt/thesium/OrientAI.sln
+
+    - name: Copiar Dockerfile da API
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/backend.dockerfile"
+        dest: /opt/thesium/Dockerfile
+
+    - name: Copiar .dockerignore
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/.dockerignore"
+        dest: /opt/thesium/.dockerignore
+
+    - name: Copiar código-fonte do backend
+      ansible.builtin.copy:
+        src: "{{ project_root }}/src/"
+        dest: /opt/thesium/src/
+
+    - name: Diretório do catálogo no contexto da imagem
+      ansible.builtin.file:
+        path: /opt/thesium/catalog
+        state: directory
+        mode: "0755"
+
+    - name: Copiar allowlist de modelos para o contexto da imagem
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../../catalog/llm-models.json"
+        dest: /opt/thesium/catalog/llm-models.json
+        mode: "0644"
+
+    - name: Construir imagem da API
+      community.docker.docker_image:
+        name: thesium-api
+        tag: latest
+        source: build
+        force_source: true
+        build:
+          path: /opt/thesium
+          dockerfile: Dockerfile
+          pull: true
+
+    - name: Rede Docker API <-> Ollama <-> Qdrant
+      community.docker.docker_network:
+        name: thesium-net
+      when: (ollama_enabled | default(false) | bool) or (qdrant_enabled | default(false) | bool)
+
+    - name: Subir container da API
+      ansible.builtin.include_tasks: tasks/backend-container.yml

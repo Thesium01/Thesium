@@ -1,0 +1,62 @@
+- name: Recusar API sem JWT e sem senha do SQL
+  ansible.builtin.assert:
+    that:
+      - jwt_key is defined
+      - jwt_key | length >= 32
+      - sql_sa_password is defined
+      - sql_sa_password | length >= 8
+    fail_msg: >-
+      ORIENTAI_JWT_KEY (mínimo 32) e ORIENTAI_SQL_SA_PASSWORD (mínimo 8)
+      não chegaram ao Ansible. Sem isso a API morre e o login responde 502.
+      Carregue ~/.config/orientai/qa.env via ./start.sh, ./deploy.sh ou ./load-env.sh.
+
+- name: Subir container da API
+  community.docker.docker_container:
+    name: backend-container
+    image: thesium-api:latest
+    state: started
+    restart_policy: always
+    recreate: true
+    published_ports:
+      - "8080:8080"
+    etc_hosts:
+      host.docker.internal: host-gateway
+    networks: "{{ [{'name': 'thesium-net'}] if (ollama_enabled | bool or qdrant_enabled | default(false) | bool) else omit }}"
+    env:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server={{ thesium_db_host }},1433;Database={{ sql_database }};User Id=sa;Password={{ sql_sa_password }};TrustServerCertificate=True;MultipleActiveResultSets=true"
+      Jwt__Key: "{{ jwt_key }}"
+      Jwt__Issuer: "{{ jwt_issuer }}"
+      Jwt__Audience: "{{ jwt_audience }}"
+      Jwt__ExpiresHours: "8"
+      OpenAI__ApiKey: "{{ llm_api_key }}"
+      OpenAI__Model: "{{ llm_model }}"
+      OpenAI__BaseUrl: "{{ llm_base_url }}"
+      OpenAI__JsonMode: "{{ llm_json_mode }}"
+      Matching__Engine: "{{ matching_engine | default('embeddings') }}"
+      Embeddings__Provider: "{{ embedding_provider | default('ollama') }}"
+      Embeddings__Model: "{{ ollama_embed_model }}"
+      Embeddings__BaseUrl: "{{ 'http://ollama:11434' if ollama_enabled | bool else 'http://127.0.0.1:11434' }}"
+      Embeddings__Dimensions: "{{ embedding_dimensions | default(768) | string }}"
+      Embeddings__Voyage__Model: "{{ voyage_embed_model | default('voyage-4-lite') }}"
+      Embeddings__Voyage__BaseUrl: "{{ voyage_embed_base_url | default('https://api.voyageai.com/v1') }}"
+      Embeddings__Voyage__ApiKey: "{{ voyage_api_key | default('') }}"
+      Embeddings__Jina__Model: "{{ jina_embed_model | default('jina-embeddings-v5-text-small') }}"
+      Embeddings__Jina__BaseUrl: "{{ jina_embed_base_url | default('https://api.jina.ai/v1') }}"
+      Embeddings__Jina__ApiKey: "{{ jina_api_key | default('') }}"
+      VectorDb__Provider: "{{ 'qdrant' if qdrant_enabled | default(false) | bool else 'none' }}"
+      VectorDb__Url: "{{ 'http://qdrant:6333' if qdrant_enabled | default(false) | bool else 'http://127.0.0.1:6333' }}"
+      VectorDb__Collection: "{{ qdrant_collection | default('matching_professors') }}"
+      Chat__Enabled: "{{ 'true' if chat_enabled | default(false) | bool else 'false' }}"
+      Chat__SimulatedRender: "{{ 'true' if chat_simulated_render | default(true) | bool else 'false' }}"
+      Chat__AgentLabBaseUrl: "{{ chat_agentlab_url | default('') }}"
+      Cors__Origins__0: "http://{{ thesium_alb_dns }}"
+      Cors__Origins__1: "http://{{ thesium_public_ip }}"
+
+- name: Aguardar API
+  ansible.builtin.wait_for:
+    port: 8080
+    host: 127.0.0.1
+    delay: 5
+    timeout: 120

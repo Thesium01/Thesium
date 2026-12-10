@@ -1,0 +1,15 @@
+# venv criado nesta pasta
+bin/
+lib/
+lib64/
+include/
+pyvenv.cfg
+share/
+*.cfg
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+token.txt
+*.token

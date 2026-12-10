@@ -1,0 +1,39 @@
+# ASP.NET
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+appsettings.*.local.json
+
+# Node / Angular
+**/node_modules/
+**/dist/
+.angular/
+
+# IDE / OS
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets / local
+.env
+.env.*
+**/appsettings.Local.json
+
+# Terraform / Ansible
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/crash.log
+NF-infra/inventory.ini
+NF-infra/chaves/
+*.pem
+
+# Test / coverage
+TestResults/
+coverage/
+*.trx

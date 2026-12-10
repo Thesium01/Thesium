@@ -1,0 +1,21 @@
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+crash.log
+
+.env
+.env.*
+inventory.ini
+chaves/
+*.pem
+*.zip
+
+venv/
+__pycache__/
+.github/
+
+# estado antigo / artefatos
+terraform_*.zip
+*.tfstate.backup

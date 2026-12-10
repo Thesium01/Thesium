@@ -1,0 +1,8 @@
+---
+- import_playbook: deploy-config.yaml
+- import_playbook: deploy-bd.yaml
+- import_playbook: deploy-llm.yaml
+- import_playbook: deploy-vector.yaml
+- import_playbook: deploy-backend.yaml
+- import_playbook: deploy-chat.yaml
+- import_playbook: deploy-frontend.yaml

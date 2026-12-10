@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OrientAI — Assistente de TCC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-2: #f7f9fc;
+      --sidebar: #0a2540;
+      --accent: #0b6bcb;
+      --accent-soft: rgba(11, 107, 203, 0.1);
+      --text: #162033;
+      --muted: #5b6b7c;
+      --border: #d7e0ea;
+      --ok: #0f7b3a;
+      --warn: #9a6700;
+      --danger: #c42b2b;
+      --radius: 10px;
+      --font: "IBM Plex Sans", sans-serif;
+      --display: "Sora", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+    }
+    .shell { display: grid; grid-template-columns: 280px 1fr 300px; height: 100%; }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      aside, .rail { display: none; }
+    }
+    aside {
+      background: var(--sidebar);
+      color: #b7c9dc;
+      padding: 1.25rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .brand { display: flex; gap: 0.7rem; align-items: center; color: #fff; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--accent); color: #fff; display: grid; place-items: center;
+      font-family: var(--display); font-weight: 700;
+    }
+    .brand strong { display: block; font-family: var(--display); font-size: 1rem; }
+    .brand span { font-size: 0.75rem; color: #8aa0b8; }
+    .meta, .hint { font-size: 0.82rem; line-height: 1.45; }
+    .hint { color: #8aa0b8; }
+    aside label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 0.7rem 0 0.3rem; color: #8aa0b8; }
+    aside select, aside input, aside button, .composer textarea, .composer button, .login input, .login button {
+      width: 100%; border-radius: 8px; border: 1px solid transparent; padding: 0.55rem 0.7rem; font: inherit;
+    }
+    aside select, aside input, .login input {
+      background: #0d2f52; color: #e8f1fa; border-color: #16497a;
+    }
+    button.primary { background: var(--accent); color: #fff; border: 0; cursor: pointer; font-weight: 600; }
+    button.primary:disabled { opacity: 0.55; cursor: default; }
+    button.ghost { background: transparent; color: #b7c9dc; border: 1px solid #16497a; cursor: pointer; }
+    main { display: flex; flex-direction: column; min-width: 0; }
+    .top {
+      height: 56px; border-bottom: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; padding: 0 1.2rem; gap: 0.8rem;
+    }
+    .top h1 { margin: 0; font-size: 0.95rem; font-family: var(--display); font-weight: 600; }
+    .pill {
+      font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    }
+    .pill.warn { background: rgba(154,103,0,.12); color: var(--warn); }
+    .thread { flex: 1; overflow: auto; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .bubble { max-width: 72%; padding: 0.85rem 1rem; border-radius: var(--radius); border: 1px solid var(--border); line-height: 1.5; white-space: pre-wrap; }
+    .bubble.user { margin-left: auto; background: var(--accent); color: #fff; border-color: transparent; }
+    .bubble.bot { background: var(--surface); }
+    .bubble.blocked { border-color: #f0c2c2; background: #fff8f8; }
+    .who { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.35rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1.2rem 0.4rem; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
+      padding: 0.35rem 0.7rem; font-size: 0.82rem; cursor: pointer; color: var(--text);
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .composer { padding: 0.9rem 1.2rem 1.1rem; border-top: 1px solid var(--border); background: var(--surface); display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; }
+    .composer textarea { min-height: 52px; resize: vertical; border: 1px solid var(--border); }
+    .rail { border-left: 1px solid var(--border); background: var(--surface-2); padding: 1rem; overflow: auto; }
+    .rail h2 { margin: 0 0 0.75rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .step { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 0.65rem 0.75rem; margin-bottom: 0.5rem; }
+    .step strong { display: block; font-size: 0.8rem; margin-bottom: 0.2rem; }
+    .step span { font-size: 0.78rem; color: var(--muted); }
+    .login {
+      max-width: 420px; margin: 12vh auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+    }
+    .login h1 { font-family: var(--display); font-size: 1.2rem; margin: 0 0 0.3rem; }
+    .err { color: var(--danger); font-size: 0.85rem; min-height: 1.2em; }
+    .sim-off { font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="gate" class="login">
+    <h1>Prévia do sidecar</h1>
+    <p class="hint" style="color:var(--muted)">Esta página não é a entrada do site. Use Ciclo TCC → Match no OrientAI. Modelo e pesos: Inteligência → Config. IA.</p>
+    <label for="email">E-mail</label>
+    <input id="email" value="coordenador@orientai.local" autocomplete="username" />
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" value="Coord@123" autocomplete="current-password" style="margin-top:.4rem" />
+    <p class="err" id="login-err"></p>
+    <button class="primary" id="entrar" style="margin-top:.6rem">Entrar na massa demo</button>
+  </div>
+
+  <div id="app" class="shell" hidden>
+    <aside>
+      <div class="brand">
+        <div class="mark">OA</div>
+        <div><strong>OrientAI</strong><span>Assistente do match</span></div>
+      </div>
+      <div class="meta" id="whoami"></div>
+      <p class="hint">Esta tela é só prévia. No site o chat fica em Ciclo TCC → Match. Modelo e pesos ficam em Inteligência → Config. IA.</p>
+      <button class="ghost" id="sair">Sair</button>
+    </aside>
+    <main>
+      <header class="top">
+        <h1>Match e grupos</h1>
+        <span class="pill" id="scope-pill">pronto</span>
+        <span class="pill warn" id="mode-pill"></span>
+      </header>
+      <div class="thread" id="thread"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="form">
+        <textarea id="texto" placeholder="Pergunte sobre grupos, match ou regras de TCC…" required></textarea>
+        <button class="primary" id="enviar">Enviar</button>
+      </form>
+    </main>
+    <div class="rail">
+      <h2>Iterações</h2>
+      <p class="sim-off" id="sim-note">Passos da geração simulada. Desligue com CHAT_SIMULATED_RENDER=0.</p>
+      <div id="steps"></div>
+    </div>
+  </div>
+<script>
+const state = { token: null, session: null, sessionId: null, simulated: true };
+
+async function api(path, opts = {}) {
+  const headers = Object.assign({ "Content-Type": "application/json", "Accept": "application/json" }, opts.headers || {});
+  if (state.token) headers.Authorization = "Bearer " + state.token;
+  const res = await fetch(path, Object.assign({}, opts, { headers }));
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = { raw: text }; }
+  if (!res.ok) throw new Error((data && (data.detail || data.erro || data.message)) || res.statusText);
+  return data;
+}
+
+function showApp() {
+  document.getElementById("gate").hidden = true;
+  document.getElementById("app").hidden = false;
+}
+
+document.getElementById("entrar").onclick = async () => {
+  const err = document.getElementById("login-err");
+  err.textContent = "";
+  try {
+    const data = await api("/v1/chat/session", {
+      method: "POST",
+      body: JSON.stringify({
+        email: document.getElementById("email").value,
+        senha: document.getElementById("senha").value
+      })
+    });
+    state.token = data.token;
+    state.session = data;
+    state.simulated = data.simulatedRender !== false;
+    document.getElementById("whoami").textContent = data.nome + " · " + data.perfil;
+    document.getElementById("mode-pill").textContent = data.model.mode + " / " + data.model.name;
+    document.getElementById("sim-note").style.display = state.simulated ? "block" : "none";
+    renderChips(data.suggestions || []);
+    showApp();
+    addBot("Olá. Posso ajudar com grupos, match de orientadores e regras de TCC. Fora desse escopo eu recuso o pedido.", "help");
+  } catch (e) {
+    err.textContent = e.message || String(e);
+  }
+};
+
+document.getElementById("sair").onclick = () => location.reload();
+
+function renderChips(items) {
+  const box = document.getElementById("chips");
+  box.innerHTML = "";
+  (items || []).forEach((item) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = item.label;
+    b.onclick = () => send(item.prompt);
+    box.appendChild(b);
+  });
+}
+
+function addBubble(role, text, blocked) {
+  const thread = document.getElementById("thread");
+  const wrap = document.createElement("div");
+  wrap.className = "bubble " + role + (blocked ? " blocked" : "");
+  const who = document.createElement("div");
+  who.className = "who";
+  who.textContent = role === "user" ? "Você" : "Assistente";
+  wrap.appendChild(who);
+  const body = document.createElement("div");
+  body.textContent = text;
+  wrap.appendChild(body);
+  thread.appendChild(wrap);
+  thread.scrollTop = thread.scrollHeight;
+  return body;
+}
+
+function addBot(text, scope) {
+  document.getElementById("scope-pill").textContent = scope || "ok";
+  return addBubble("bot", text, false);
+}
+
+function renderSteps(presentation) {
+  const box = document.getElementById("steps");
+  box.innerHTML = "";
+  if (!presentation || !state.simulated) {
+    box.innerHTML = "<p class='sim-off'>Sem visualização simulada neste turno.</p>";
+    return;
+  }
+  (presentation.steps || []).forEach((step) => {
+    const el = document.createElement("div");
+    el.className = "step";
+    el.innerHTML = "<strong>" + step.label + "</strong><span></span>";
+    el.querySelector("span").textContent = step.detail || "";
+    box.appendChild(el);
+  });
+}
+
+async function typeInto(el, chunks, ms) {
+  el.textContent = "";
+  for (const chunk of chunks || []) {
+    el.textContent += chunk;
+    document.getElementById("thread").scrollTop = document.getElementById("thread").scrollHeight;
+    await new Promise((r) => setTimeout(r, ms || 28));
+  }
+}
+
+async function send(text) {
+  const input = document.getElementById("texto");
+  const value = (text || input.value || "").trim();
+  if (!value) return;
+  input.value = "";
+  addBubble("user", value);
+  const enviar = document.getElementById("enviar");
+  enviar.disabled = true;
+  const placeholder = addBubble("bot", state.simulated ? "…" : "Consultando…");
+  try {
+    const data = await api("/v1/chat/turn", {
+      method: "POST",
+      body: JSON.stringify({ message: value, session_id: state.sessionId })
+    });
+    state.sessionId = data.sessionId;
+    document.getElementById("scope-pill").textContent = data.blocked ? "recusado" : data.scope;
+    renderChips(data.suggestions);
+    renderSteps(data.presentation);
+    if (state.simulated && data.presentation && data.presentation.streamChunks) {
+      await typeInto(placeholder, data.presentation.streamChunks, data.presentation.msPerChunk);
+    } else {
+      placeholder.textContent = data.answer || "(sem texto)";
+    }
+    if (data.blocked) placeholder.parentElement.classList.add("blocked");
+  } catch (e) {
+    placeholder.textContent = e.message || String(e);
+    placeholder.parentElement.classList.add("blocked");
+  } finally {
+    enviar.disabled = false;
+  }
+}
+
+document.getElementById("form").onsubmit = (ev) => { ev.preventDefault(); send(); };
+</script>
+</body>
+</html>

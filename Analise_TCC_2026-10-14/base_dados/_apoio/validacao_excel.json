@@ -1,0 +1,39 @@
+[
+  {
+    "arquivo": "Base_Thesium.xlsx",
+    "excel_versao": "16.0",
+    "abas": 14,
+    "valores_conferidos": 9072,
+    "abertura": "Microsoft Excel",
+    "integridade": "Preservada"
+  },
+  {
+    "arquivo": "Base_Thesium.xls",
+    "excel_versao": "16.0",
+    "abas": 14,
+    "valores_conferidos": 9072,
+    "abertura": "Microsoft Excel",
+    "integridade": "Preservada"
+  },
+  {
+    "arquivo": "04_Catalogo_de_temas.csv",
+    "abertura": "Microsoft Excel - abertura direta",
+    "linhas": 61,
+    "colunas": 8,
+    "codificacao": "UTF-8 com BOM"
+  },
+  {
+    "arquivo": "05_Matriz_de_cenarios.csv",
+    "abertura": "Microsoft Excel - abertura direta",
+    "linhas": 31,
+    "colunas": 5,
+    "codificacao": "UTF-8 com BOM"
+  },
+  {
+    "arquivo": "estruturas_cadastro\\pessoas_grupos.estrutura.csv",
+    "abertura": "Microsoft Excel - abertura direta",
+    "linhas": 1,
+    "colunas": 12,
+    "codificacao": "UTF-8 com BOM"
+  }
+]

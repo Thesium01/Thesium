@@ -1,0 +1,26 @@
+---
+# Recria só o container da API com outro provedor de embedding.
+# Chamado por ./swap-embedding.sh — não entra no site.yaml.
+- name: Apontar a API para o provedor de embedding
+  hosts: backend
+  become: true
+  tasks:
+    - name: Conferir imagem da API
+      community.docker.docker_image_info:
+        name: thesium-api:latest
+      register: api_image
+
+    - name: Falhar se a API ainda não foi construída
+      ansible.builtin.assert:
+        that:
+          - api_image.images | length > 0
+        fail_msg: >
+          Imagem thesium-api:latest não existe. Rode ./start.sh ou
+          ansible-playbook -i inventory.ini deploy-backend.yaml antes de trocar o embedding.
+
+    - name: Rede Docker API <-> Ollama
+      community.docker.docker_network:
+        name: thesium-net
+
+    - name: Recriar container da API
+      ansible.builtin.include_tasks: tasks/backend-container.yml

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "purpose": "Fonte única da allowlist. Interpretação e justificativa usam API gerenciada; modelos locais de até 3B ficam em tool-calling.",
+  "models": [
+    {
+      "id": "deepseek-flash",
+      "provider": "deepseek",
+      "tier": "interpretation",
+      "notes": "DeepSeek-V4.1-Flash. Default de chat, justificativa e texto livre. Chave só em DEEPSEEK_API_KEY."
+    },
+    {
+      "id": "qwen2.5:1.5b",
+      "provider": "ollama",
+      "tier": "tool-calling",
+      "notes": "Classificação e tool-calling em CPU. Não é o modelo de interpretação."
+    },
+    {
+      "id": "llama3.2:1b",
+      "provider": "ollama",
+      "tier": "tool-calling",
+      "notes": "Tool-calling rápido. Qualidade insuficiente para texto livre."
+    },
+    {
+      "id": "qwen2.5:3b-instruct",
+      "provider": "ollama",
+      "tier": "tool-calling",
+      "notes": "Teto local para tool-calling. Interpretação aberta fica no tier interpretation."
+    },
+    {
+      "id": "phi3:mini",
+      "provider": "ollama",
+      "tier": "tool-calling",
+      "notes": "Tool-calling. No t3.medium compete com a API por RAM."
+    },
+    {
+      "id": "llama3.2:3b",
+      "provider": "ollama",
+      "tier": "tool-calling",
+      "notes": "Tool-calling local."
+    },
+    {
+      "id": "gemma2:2b",
+      "provider": "ollama",
+      "tier": "tool-calling",
+      "notes": "Tool-calling local."
+    },
+    {
+      "id": "nomic-embed-text",
+      "provider": "ollama",
+      "tier": "embeddings",
+      "notes": "Embeddings do ranking. Fora da allowlist de chat."
+    }
+  ]
+}

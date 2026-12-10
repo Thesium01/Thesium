@@ -1,0 +1,31 @@
+﻿cenario_id;categoria;prioridade;cenario_a_criar;criterio_de_consistencia
+S01;Conteúdo acadêmico;P0;Proposta e professor descrevem a mesma especialidade;Biografia e proposta com experiência e método coerentes
+S02;Conteúdo acadêmico;P0;Mesmo conceito com sinônimos;Textos mantêm o significado sem repetir as mesmas palavras
+S03;Conteúdo acadêmico;P0;Termos de TI em português e inglês;Aliases identificados e vocabulário natural preservado
+S04;Conteúdo acadêmico;P0;Mesma tecnologia em problemas diferentes;Problema e método diferenciam os projetos
+S05;Conteúdo acadêmico;P0;Mesma área com subáreas distintas;Especialidades docentes descritas com profundidade
+S06;Conteúdo acadêmico;P0;Redes neurais redes de computadores e redes sociais;Contexto esclarece o sentido de redes
+S07;Conteúdo acadêmico;P0;Mesmo método em setores diferentes;Domínio e método registrados separadamente
+S08;Conteúdo acadêmico;P0;Mesmo setor com métodos diferentes;A competência central de cada proposta está explícita
+S09;Conteúdo acadêmico;P0;Tema interdisciplinar;Áreas e métodos complementares estão articulados
+S10;Professor;P0;Perfil com limites explícitos de atuação;Limites não contradizem competências declaradas
+S11;Professor;P0;Mais de um docente com competência pertinente;Perfis plausíveis sem um único orientador previamente imposto
+S12;Professor;P0;Tema sem especialidade suficientemente coberta;Proposta é válida embora a base não cubra sua competência central
+S13;Qualidade textual;P0;Proposta clara em linguagem cotidiana;Problema e objetivo compreensíveis sem depender de jargão
+S14;Qualidade textual;P1;Pequenos erros de grafia em caso identificado;Ruído intencional sem alteração do significado
+S15;Qualidade textual;P1;Resumo curto e resumo detalhado;Versões mantêm vínculo ao projeto original
+S16;Qualidade textual;P1;Professor com cadastro incompleto;Ausências marcadas como cenário intencional
+S17;Qualidade textual;P1;Objetivo vago ou método não informado;Incompletude identificada na revisão da base
+S18;Professor;P1;Docente novo sem histórico de orientações;Competências descritas sem inventar trajetória anterior
+S19;Professor;P0;Especialista generalista e interdisciplinar;Experiências diferenciam a profundidade de atuação
+S20;Disponibilidade;P1;Professor com zero vagas;Vagas e aceite preenchidos separadamente da competência
+S21;Disponibilidade;P1;Professor não aceita novas orientações;Aceite negativo explicitamente registrado
+S22;Disponibilidade;P1;Professor inativo;Situação do usuário marcada no cadastro
+S23;Disponibilidade;P1;Docentes com cargas diferentes;Carga atual e vagas disponíveis são coerentes
+S24;Aluno e grupo;P0;Individual dupla trio e quarteto;Quantidade de membros corresponde ao cenário
+S25;Aluno e grupo;P0;Alunos de cursos e turmas variados;Turma pertence ao curso indicado
+S26;Aluno e grupo;P0;Grupo com competências interdisciplinares;Composição e tema são academicamente plausíveis
+S27;Aluno e grupo;P1;Convite pendente ou recusado;Estado de participação não é confundido com membro confirmado
+S28;Aluno e grupo;P1;Aluno inativo em caso específico;Identidade fictícia e situação registradas
+S29;Consistência;P0;Título e resumo presentes no grupo e na proposta;As descrições do mesmo projeto são coerentes
+S30;Consistência;P0;Tecnologias e áreas provenientes dos catálogos;Referências válidas e sem duplicações acidentais

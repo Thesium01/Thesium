@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/node_modules/
+**/.git/
+NF-infra/
+docs/
+database/
+scripts/
+client-front/

@@ -1,0 +1,122 @@
+{
+  "executado_em": "2026-10-28T13:39:50-03:00",
+  "medicoes": {
+    "melhor": {
+      "ollama": {
+        "erro": null,
+        "nota": 82.31767803037742,
+        "tokens": 1046,
+        "segundos": 5.1238,
+        "usd": 0.0,
+        "dimensao": 768,
+        "origem": "resposta"
+      },
+      "voyage": {
+        "erro": null,
+        "nota": 65.84684303788295,
+        "tokens": 790,
+        "segundos": 23.151899999999998,
+        "usd": 1.58e-05,
+        "dimensao": 1024,
+        "origem": "resposta"
+      },
+      "jina": {
+        "erro": null,
+        "nota": 65.28547896520642,
+        "tokens": 808,
+        "segundos": 1.496,
+        "usd": 4.0400000000000006e-05,
+        "dimensao": 1024,
+        "origem": "resposta"
+      }
+    },
+    "medio": {
+      "ollama": {
+        "erro": null,
+        "nota": 69.0931877040379,
+        "tokens": 1048,
+        "segundos": 5.117100000000001,
+        "usd": 0.0,
+        "dimensao": 768,
+        "origem": "resposta"
+      },
+      "voyage": {
+        "erro": null,
+        "nota": 52.31978622306538,
+        "tokens": 800,
+        "segundos": 63.8647,
+        "usd": 1.6000000000000003e-05,
+        "dimensao": 1024,
+        "origem": "resposta"
+      },
+      "jina": {
+        "erro": null,
+        "nota": 43.33219415791697,
+        "tokens": 818,
+        "segundos": 1.3639999999999999,
+        "usd": 4.0900000000000005e-05,
+        "dimensao": 1024,
+        "origem": "resposta"
+      }
+    },
+    "pior": {
+      "ollama": {
+        "erro": null,
+        "nota": 64.212191371766,
+        "tokens": 1021,
+        "segundos": 5.1684,
+        "usd": 0.0,
+        "dimensao": 768,
+        "origem": "resposta"
+      },
+      "voyage": {
+        "erro": null,
+        "nota": 37.01633196944498,
+        "tokens": 781,
+        "segundos": 1.5369,
+        "usd": 1.562e-05,
+        "dimensao": 1024,
+        "origem": "resposta"
+      },
+      "jina": {
+        "erro": null,
+        "nota": 25.19936668069363,
+        "tokens": 799,
+        "segundos": 1.1296,
+        "usd": 3.995e-05,
+        "dimensao": 1024,
+        "origem": "resposta"
+      }
+    }
+  },
+  "ordem": {
+    "melhor": [
+      "ollama",
+      "voyage",
+      "jina"
+    ],
+    "medio": [
+      "voyage",
+      "jina",
+      "ollama"
+    ],
+    "media_notas": [
+      "54.92"
+    ],
+    "pior": [
+      "jina",
+      "voyage",
+      "ollama"
+    ],
+    "final": [
+      "voyage",
+      "jina",
+      "ollama"
+    ],
+    "pontos": [
+      "voyage:7",
+      "jina:6",
+      "ollama:5"
+    ]
+  }
+}

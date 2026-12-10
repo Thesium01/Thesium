@@ -1,0 +1,120 @@
+---
+- name: Anexar sidecar de chat (agent_lab) na API privada
+  hosts: backend
+  become: true
+  vars:
+    chat_root: /opt/orientai-chat
+    lab_src: "{{ playbook_dir }}/../../../DemoAgentesHuggingFaces/agent_lab"
+  tasks:
+    - name: Pacotes Python do sidecar
+      ansible.builtin.apt:
+        name:
+          - python3
+          - python3-venv
+          - python3-pip
+        state: present
+
+    - name: Diretório do sidecar
+      ansible.builtin.file:
+        path: "{{ chat_root }}"
+        state: directory
+        mode: "0755"
+
+    - name: Empacotar agent_lab (rsync via jump host é lento)
+      ansible.builtin.shell: |
+        set -euo pipefail
+        tar -C "{{ lab_src }}" --exclude='__pycache__' --exclude='.pytest_cache' --exclude='tests' -czf /tmp/orientai-chat.tgz .
+      delegate_to: localhost
+      become: false
+      changed_when: true
+
+    - name: Enviar pacote
+      ansible.builtin.copy:
+        src: /tmp/orientai-chat.tgz
+        dest: /tmp/orientai-chat.tgz
+        mode: "0644"
+
+    - name: Extrair no host
+      ansible.builtin.unarchive:
+        src: /tmp/orientai-chat.tgz
+        dest: "{{ chat_root }}"
+        remote_src: true
+      notify: Reiniciar sidecar de chat
+
+    - name: Diretório do catálogo no sidecar
+      ansible.builtin.file:
+        path: "{{ chat_root }}/catalog"
+        state: directory
+        mode: "0755"
+
+    - name: Allowlist de modelos no sidecar
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../../catalog/llm-models.json"
+        dest: "{{ chat_root }}/catalog/llm-models.json"
+        mode: "0644"
+      notify: Reiniciar sidecar de chat
+
+    - name: venv do sidecar
+      ansible.builtin.command: python3 -m venv {{ chat_root }}/venv
+      args:
+        creates: "{{ chat_root }}/venv/bin/python"
+
+    - name: Dependências do sidecar (determinístico + FastAPI)
+      ansible.builtin.pip:
+        virtualenv: "{{ chat_root }}/venv"
+        name:
+          - pydantic>=2.0
+          - PyYAML>=6.0
+          - fastapi>=0.110
+          - uvicorn>=0.29
+
+    - name: Unit systemd
+      ansible.builtin.template:
+        src: orientai-chat.service.j2
+        dest: /etc/systemd/system/orientai-chat.service
+        mode: "0644"
+      notify: Reiniciar sidecar de chat
+
+    - name: Habilitar e subir sidecar
+      ansible.builtin.systemd:
+        name: orientai-chat
+        enabled: true
+        state: started
+        daemon_reload: true
+
+    - name: Aguardar :8765
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8765/health
+        method: GET
+        status_code: [200, 204]
+      register: chat_health
+      retries: 30
+      delay: 2
+      until: chat_health.status in [200, 204]
+      ignore_errors: true
+
+    - name: Journal do sidecar se a porta não subiu
+      ansible.builtin.command: journalctl -u orientai-chat -n 80 --no-pager
+      register: chat_journal
+      changed_when: false
+      when: chat_health is failed
+
+    - name: Falhar com o log do sidecar
+      ansible.builtin.fail:
+        msg: |
+          Chat sidecar não respondeu em :8765.
+          {{ chat_journal.stdout | default('(sem journal)') }}
+      when: chat_health is failed
+
+    # Sem a flag, o sidecar sobe e a API que já está no ar continua.
+    # Na primeira instalação, passe -e chat_redeploy_api=true.
+    - name: Recriar API com Chat ligado
+      ansible.builtin.include_tasks: tasks/backend-container.yml
+      when: chat_redeploy_api | default(false) | bool
+
+  handlers:
+    - name: Reiniciar sidecar de chat
+      ansible.builtin.systemd:
+        name: orientai-chat
+        state: restarted
+        daemon_reload: true

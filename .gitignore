@@ -1,0 +1,55 @@
+# Python
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+**/venv/
+DemoAgentesHuggingFaces/bin/
+DemoAgentesHuggingFaces/lib/
+DemoAgentesHuggingFaces/lib64
+DemoAgentesHuggingFaces/include/
+DemoAgentesHuggingFaces/pyvenv.cfg
+
+# Node / Angular
+**/node_modules/
+**/dist/
+**/.angular/
+**/playwright-report/
+**/test-results/
+**/blob-report/
+Thesium/OrientAI/e2e/resultado-catalogo.json
+
+# .NET
+**/bin/
+**/obj/
+Thesium/OrientAI/publish/
+**/.vs/
+*.user
+
+# Terraform / Ansible secrets e estado
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/*.tfstate
+**/crash.log
+Thesium/OrientAI/NF-infra/inventory.ini
+Thesium/OrientAI/NF-infra/chaves/
+*.pem
+
+# Env e IDE
+.env
+.env.*
+!.env.example
+# Contém as chaves do grupo. Envie o arquivo por fora do git.
+scripts/criar-envs.py
+.idea/
+.vscode/
+*.log
+.DS_Store
+
+# Cursor
+.cursor/
+**/.canvas.data.json
+
+# git aninhado antigo (histórico local do OrientAI)
+Thesium/OrientAI/.git.external/
+Thesium/OrientAI/NF-infra/.git.external/

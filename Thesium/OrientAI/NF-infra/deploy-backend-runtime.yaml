@@ -1,0 +1,9 @@
+---
+# Recria só o container da API. A imagem thesium-api:latest já foi
+# construída na EC2 a partir do publish do laptop (deploy-rapido.sh).
+- name: Trocar o binário da API sem recompilar na instância
+  hosts: backend
+  become: true
+  tasks:
+    - name: Subir container da API
+      ansible.builtin.include_tasks: tasks/backend-container.yml
